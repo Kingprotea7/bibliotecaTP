@@ -2,6 +2,8 @@ package com.example.biblioteca.modelos;
 import jakarta.persistence.*;
 import lombok.*;
 import com.example.biblioteca.modelos.enums.TipoUsuario;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.*;
 
 @Entity
@@ -29,9 +31,12 @@ public class Usuario {
     @OneToMany(mappedBy = "usuario")
     private Set<UsuarioRol> roles; // apunta a la entidad UsuarioRol, no a UsuarioRolId
 
-    @OneToMany(mappedBy = "lector")
-    private List<Prestamo> prestamosSolicitados = new ArrayList<>();
+  @OneToMany(mappedBy = "lector")
+@JsonIgnore
+private List<Prestamo> prestamosSolicitados = new ArrayList<>();
 
-    @OneToMany(mappedBy = "bibliotecario")
-    private List<Prestamo> prestamosAtendidos = new ArrayList<>();
+@OneToMany(mappedBy = "bibliotecario")
+@JsonIgnore
+private List<Prestamo> prestamosAtendidos = new ArrayList<>();
+
 }

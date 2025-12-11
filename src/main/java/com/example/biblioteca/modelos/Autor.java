@@ -15,7 +15,8 @@ public class Autor {
     private Long id;
 
     private String nombre;
-    
+    private Boolean activo;
+
     @ManyToMany(mappedBy = "autores")
     private Set<Libro> libros = new HashSet<>();
 }

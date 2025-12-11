@@ -3,6 +3,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import com.example.biblioteca.modelos.enums.EstadoEjemplar;
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import java.util.*;
 
@@ -15,17 +17,22 @@ public class Ejemplar {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
-    private String codigo;
+ 
 
     @Enumerated(EnumType.STRING)
     private EstadoEjemplar estado;
+    @Column(name = "codigo")
+   
+    private String codigo;
 
-@JsonBackReference
-@ManyToOne
-@JoinColumn(name = "id_libro", nullable = false)
-private Libro libro;
+    @ManyToOne
+    @JoinColumn(name = "id_libro", nullable = false)
+    private Libro libro; 
 
-    @OneToMany(mappedBy = "ejemplar")
-    private List<Prestamo> prestamos = new ArrayList<>();
+@OneToMany(mappedBy = "ejemplar")
+@JsonIgnore   // ← rompe el ciclo Prestamo → Ejemplar → Prestamo
+private List<Prestamo> prestamos = new ArrayList<>();
+
+
+    
 }
